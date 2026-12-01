@@ -47,4 +47,32 @@ void free_list(LinkedList *list) {
   }
 };
 
+void push_front(LinkedList *list, int value) {
+  if (!list)
+    return;
+  // Allocate memory for new node
+  Node *new_head = malloc(sizeof(Node));
+  // Check if allocation success
+  if (!new_head) {
+    printf("Failed to malloc new head");
+    return;
+  }
+  // Set new head's values
+  new_head->value = value;
+  new_head->prev = NULL;
+  // If the linked list has pre-existing nodes
+  if (list->size > 0) {
+    new_head->next = list->head;
+    list->head->prev = new_head;
+  }
+  // There is no node in the list
+  else {
+    new_head->next = NULL;
+    list->tail = new_head;
+  }
+  // Update linked list's head and size
+  list->head = new_head;
+  list->size++;
+}
+
 int main() { return 0; }
