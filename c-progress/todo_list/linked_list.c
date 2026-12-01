@@ -47,6 +47,27 @@ void free_list(LinkedList *list) {
   }
 };
 
+void recursively_print(Node *node) {
+  if (node->next) {
+    printf("(%d)--", node->value);
+    recursively_print(node->next);
+    return;
+  }
+  printf("(%d)", node->value);
+}
+
+void print_list(LinkedList *list) {
+  if (!list) {
+    printf("Null linked list pointer\n");
+    return;
+  }
+  if (!list->head) {
+    printf("No nodes in linked list\n");
+    return;
+  }
+  recursively_print(list->head);
+}
+
 void push_front(LinkedList *list, int value) {
   if (!list)
     return;
@@ -54,7 +75,7 @@ void push_front(LinkedList *list, int value) {
   Node *new_head = malloc(sizeof(Node));
   // Check if allocation success
   if (!new_head) {
-    printf("Failed to malloc new head");
+    printf("Failed to malloc new head\n");
     return;
   }
   // Set new head's values
@@ -75,4 +96,12 @@ void push_front(LinkedList *list, int value) {
   list->size++;
 }
 
-int main() { return 0; }
+int main() {
+  LinkedList numbers = create_linked_list();
+  for (int i = 0; i < 4; i++) {
+    push_front(&numbers, i);
+  }
+  print_list(&numbers);
+  free_list(&numbers);
+  return 0;
+}
