@@ -116,11 +116,34 @@ void pop_list(LinkedList *list) {
   list->size--;
 }
 
+Node *get_node(LinkedList *list, size_t index) {
+  if (!list || list->size == 0 || index == 0 || index > list->size) {
+    return NULL;
+  }
+  // Larger diff = closer to head
+  int diff = list->size - index;
+  Node *starting_node = diff > (list->size / 2) ? list->head : list->tail;
+  int increment = diff > (list->size / 2) ? +1 : -1;
+  size_t counter = diff > (list->size / 2) ? 1 : list->size;
+
+  while (index != counter) {
+    if (increment < 0) {
+      starting_node = starting_node->prev;
+    } else {
+      starting_node = starting_node->next;
+    }
+    counter += increment;
+  }
+  return starting_node;
+}
+
 int main() {
   LinkedList numbers = create_linked_list();
-  for (int i = 0; i < 4; i++) {
+  for (int i = 1; i <= 4; i++) {
     push_front(&numbers, i);
   }
+  print_list(&numbers);
+  printf("%d is at position %d\n", get_node(&numbers, 2)->value, 2);
   for (int i = 0; i < 4; i++) {
     pop_list(&numbers);
     print_list(&numbers);
