@@ -53,7 +53,7 @@ void recursively_print(Node *node) {
     recursively_print(node->next);
     return;
   }
-  printf("(%d)", node->value);
+  printf("(%d)\n", node->value);
 }
 
 void print_list(LinkedList *list) {
@@ -96,12 +96,38 @@ void push_front(LinkedList *list, int value) {
   list->size++;
 }
 
+void pop_list(LinkedList *list) {
+  // If no list
+  if (!list || list->size == 0) {
+    return;
+  }
+  Node *new_tail = list->tail->prev;
+  // If the tail's previous node (new_tail) is not null / When size > 1
+  if (new_tail) {
+    new_tail->next = NULL;
+  } else {
+    // Clean up head pointer if size = 1 and tail == head
+    list->head = NULL;
+  }
+  // Free old tail
+  free(list->tail);
+  // Asign new tail
+  list->tail = new_tail;
+  list->size--;
+}
+
 int main() {
   LinkedList numbers = create_linked_list();
   for (int i = 0; i < 4; i++) {
     push_front(&numbers, i);
   }
-  print_list(&numbers);
+  for (int i = 0; i < 4; i++) {
+    pop_list(&numbers);
+    print_list(&numbers);
+  }
+  printf("Head: %p | Tail: %p | Size: %zu", numbers.head, numbers.tail,
+         numbers.size);
+
   free_list(&numbers);
   return 0;
 }
