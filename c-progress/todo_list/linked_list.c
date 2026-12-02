@@ -122,19 +122,38 @@ Node *get_node(LinkedList *list, size_t index) {
   }
   // Larger diff = closer to head
   int diff = list->size - index;
-  Node *starting_node = diff > (list->size / 2) ? list->head : list->tail;
+  Node *current_node = diff > (list->size / 2) ? list->head : list->tail;
   int increment = diff > (list->size / 2) ? +1 : -1;
   size_t counter = diff > (list->size / 2) ? 1 : list->size;
 
   while (index != counter) {
     if (increment < 0) {
-      starting_node = starting_node->prev;
+      current_node = current_node->prev;
     } else {
-      starting_node = starting_node->next;
+      current_node = current_node->next;
     }
     counter += increment;
   }
-  return starting_node;
+  return current_node;
+}
+
+void insert_at(LinkedList *list, int index, int value) {
+  if (!list || index > list->size || index == 0) {
+    return;
+  }
+
+  Node *new_node = malloc(sizeof(Node));
+  if (!new_node) {
+    printf("Failed to malloc new_node in insert_at");
+    return;
+  }
+  // Get node at (index)
+  Node *node_after = get_node(list, index);
+  // Get node (before index)
+  Node *node_before = node_after->prev;
+  // Assign new node as prev of (index)
+  // Assign new node as next of node (before index)
+  // Assign new_node's next and prev
 }
 
 int main() {
