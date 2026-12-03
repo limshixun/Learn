@@ -137,8 +137,43 @@ Node *get_node(LinkedList *list, size_t index) {
   return current_node;
 }
 
-void insert_at(LinkedList *list, int index, int value) {
-  if (!list || index > list->size || index == 0) {
+void push_end(LinkedList *list, int value) {
+  if (!list) {
+    return;
+  }
+  Node *new_node = malloc(sizeof(Node));
+  if (!new_node) {
+    printf("failed to malloc new node");
+    return;
+  }
+
+  // If no pre-existing nodes
+  if (!list->tail) {
+    list->head = new_node;
+    new_node->prev = NULL;
+  } else {
+    list->tail->next = new_node;
+    new_node->prev = list->tail;
+  }
+  list->tail = new_node;
+  new_node->next = NULL;
+  new_node->value = value;
+  list->size++;
+}
+
+void insert_at(LinkedList *list, size_t index, int value) {
+  // Invalid list / index
+  if (!list || index == 0 || index > list->size + 1) {
+    return;
+  }
+  // Push to front
+  if (list->size == 0 && index == 1) {
+    push_front(list, value);
+    return;
+  }
+  // Push to end
+  if (index == list->size + 1) {
+    push_end(list, value);
     return;
   }
 
@@ -147,13 +182,27 @@ void insert_at(LinkedList *list, int index, int value) {
     printf("Failed to malloc new_node in insert_at");
     return;
   }
+
   // Get node at (index)
   Node *node_after = get_node(list, index);
+  if (!node_after) {
+    free(new_node);
+    return;
+  }
   // Get node (before index)
   Node *node_before = node_after->prev;
-  // Assign new node as prev of (index)
-  // Assign new node as next of node (before index)
-  // Assign new_node's next and prev
+
+  if (!node_before) {
+    new_node->prev = NULL;
+    list->head = new_node;
+  } else {
+    node_before->next = new_node;
+    new_node->prev = node_before;
+  }
+  node_after->prev = new_node;
+  new_node->next = node_after;
+  new_node->value = value;
+  list->size++;
 }
 
 int main() {
@@ -163,6 +212,8 @@ int main() {
   }
   print_list(&numbers);
   printf("%d is at position %d\n", get_node(&numbers, 2)->value, 2);
+  insert_at(&numbers, 5, 99);
+  print_list(&numbers);
   for (int i = 0; i < 4; i++) {
     pop_list(&numbers);
     print_list(&numbers);
