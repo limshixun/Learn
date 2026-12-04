@@ -241,11 +241,30 @@ void remove_at(LinkedList *list, size_t index) {
   list->size--;
 }
 
+void reverse(LinkedList *list) {
+  if (!list || list->size <= 0) {
+    return;
+  }
+  Node *cur_node = list->head;
+
+  while (cur_node != NULL) {
+    Node *temp = cur_node->prev;
+    cur_node->prev = cur_node->next;
+    cur_node->next = temp;
+    cur_node = cur_node->prev;
+  }
+  Node *old_head = list->head;
+  list->head = list->tail;
+  list->tail = old_head;
+}
+
 int main() {
   LinkedList numbers = create_linked_list();
   for (int i = 1; i <= 4; i++) {
     push_front(&numbers, i);
   }
+  print_list(&numbers);
+  reverse(&numbers);
   print_list(&numbers);
   printf("%d is at position %d\n", get_node(&numbers, 2)->value, 2);
   insert_at(&numbers, 5, 99);
