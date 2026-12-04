@@ -163,7 +163,10 @@ void push_end(LinkedList *list, int value) {
 
 void insert_at(LinkedList *list, size_t index, int value) {
   // Invalid list / index
-  if (!list || index == 0 || index > list->size + 1) {
+  if (!list || index == 0) {
+    return;
+  }
+  if (index > list->size + 1) {
     return;
   }
   // Push to front
@@ -203,6 +206,39 @@ void insert_at(LinkedList *list, size_t index, int value) {
   new_node->next = node_after;
   new_node->value = value;
   list->size++;
+}
+
+void remove_at(LinkedList *list, size_t index) {
+  if (!list || index == 0) {
+    return;
+  }
+  if (index > list->size) {
+    return;
+  }
+
+  Node *node = get_node(list, index);
+  if (!node) {
+    return;
+  }
+  if (!node->prev && !node->next) {
+    pop_list(list);
+    return;
+  }
+  if (node->prev) {
+    // make prev's next the current next
+    node->prev->next = node->next;
+  } else {
+    list->head = node->next;
+  }
+  if (node->next) {
+    // make next's prev the current prev
+    node->next->prev = node->prev;
+  } else {
+    list->tail = node->prev;
+  }
+  free(node);
+  node = NULL;
+  list->size--;
 }
 
 int main() {
