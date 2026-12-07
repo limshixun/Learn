@@ -1,17 +1,6 @@
+#include "linked_list.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-typedef struct Node {
-  int value;
-  struct Node *prev;
-  struct Node *next;
-} Node;
-
-typedef struct LinkedList {
-  Node *head;
-  Node *tail;
-  size_t size;
-} LinkedList;
 
 LinkedList create_linked_list() {
   LinkedList linked_list;
