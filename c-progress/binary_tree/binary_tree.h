@@ -8,7 +8,7 @@ typedef struct TreeNode {
 } TreeNode;
 
 TreeNode *create_node(char *str);
-void insert_value(TreeNode *parent, char *str);
+TreeNode *insert_value(TreeNode *parent, char *str);
 void print_tree(TreeNode *node);
 
 #endif

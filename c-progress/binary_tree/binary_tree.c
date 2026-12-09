@@ -10,39 +10,51 @@ TreeNode *create_node(char *str) {
     node = NULL;
     return NULL;
   }
-  char *value = malloc(sizeof(strlen(str) + 1));
+  char *value = malloc(strlen(str) + 1);
   if (!value) {
-    node->value = NULL;
-  } else {
-    strcpy(node->value, value);
+    free(value);
+    value = NULL;
+    return NULL;
   }
+  strcpy(value, str);
+  node->value = value;
+
   node->left = NULL;
   node->right = NULL;
   return node;
 }
 
-void insert_value(TreeNode *parent, char *str) {
-  if (!parent) {
-    return;
+TreeNode *insert_value(TreeNode *node, char *str) {
+  if (!str) {
+    return node;
   }
-  if (!parent->value) {
+  if (!node) {
     TreeNode *new_node = create_node(str);
-    parent = new_node;
+    if (!new_node) {
+      printf("Failed to create new node when inserting \"%s \" ", str);
+      return NULL;
+    }
+    return new_node;
   }
-  if (strcmp(parent->value, str) <= 0) {
-    insert_value(parent->left, str);
+  if (strcmp(node->value, str) <= 0) {
+    node->left = insert_value(node->left, str);
   } else {
-    insert_value(parent->right, str);
+    node->right = insert_value(node->right, str);
   }
+  return node;
 }
 
 void print_tree(TreeNode *node) {
+  if (!node) {
+    return;
+  }
   if (node->value) {
-    printf("%s", node->value);
+    printf("%s\n", node->value);
   }
   if (node->left) {
     print_tree(node->left);
-  } else if (node->right) {
+  }
+  if (node->right) {
     print_tree(node->right);
   }
 }
