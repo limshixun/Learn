@@ -3,6 +3,8 @@
 int main() {
   TreeNode *root = create_node("something");
   insert_value(root, "another");
-  print_tree(root);
+  insert_value(root, "xantham");
+  // print_tree(root);
+  print_tree_indented(root, 0);
   return 0;
 }

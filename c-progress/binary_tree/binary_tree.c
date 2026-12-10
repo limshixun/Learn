@@ -51,10 +51,18 @@ void print_tree(TreeNode *node) {
   if (node->value) {
     printf("%s\n", node->value);
   }
-  if (node->left) {
-    print_tree(node->left);
+  print_tree(node->left);
+  print_tree(node->right);
+}
+
+void print_tree_indented(const TreeNode *node, int depth) {
+  if (!node) {
+    return;
   }
-  if (node->right) {
-    print_tree(node->right);
+  for (int i = 0; i < depth; i++) {
+    printf("  ");
   }
+  printf("%s\n", node->value ? node->value : "(null)");
+  print_tree_indented(node->left, depth + 1);
+  print_tree_indented(node->right, depth + 1);
 }
