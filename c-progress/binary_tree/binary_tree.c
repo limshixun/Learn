@@ -55,14 +55,105 @@ void print_tree(TreeNode *node) {
   print_tree(node->right);
 }
 
-void print_tree_indented(const TreeNode *node, int depth) {
+size_t max_depth(TreeNode *node) {
+  if (!node) {
+    return 0;
+  }
+  size_t left = max_depth(node->left);
+  size_t right = max_depth(node->right);
+  return 1 + (left > right ? left : right);
+}
+
+TreeNode **push_node(TreeNode **stack, size_t *cap, size_t *top,
+                     TreeNode *new_node) {
+  if (!stack || !cap || !top || !new_node) {
+    return stack;
+  }
+  // Expand stack size
+  if (*top == *cap) {
+    size_t new_cap = *cap * 2;
+    TreeNode **temp_stack = realloc(stack, sizeof(*stack) * new_cap);
+    if (!temp_stack) {
+      perror("Failed to realloc stack to new cap");
+      return stack;
+    }
+    *cap = new_cap;
+    stack = temp_stack;
+  }
+  // Push to stack
+  stack[(*top)++] = new_node;
+  return stack;
+}
+
+void print_tree_queue(TreeNode *node) {
   if (!node) {
     return;
   }
-  for (int i = 0; i < depth; i++) {
+  size_t cap = 16;
+  size_t head = 0;
+  size_t tail = 0;
+
+  TreeNode **queue = malloc(sizeof(*queue) * cap);
+  if (!queue) {
+    perror("Failed to malloc queue");
+    return;
+  }
+
+  // Put node in index 0 and increment tail
+  queue[tail++] = node;
+  while (head < tail) {
+    TreeNode *curr = queue[head++];
+    printf("(%s)", curr->value);
+    if (curr->left) {
+      queue = push_node(queue, &cap, &tail, curr->left);
+    }
+    if (curr->right) {
+      queue = push_node(queue, &cap, &tail, curr->right);
+    }
+  }
+  printf("\n");
+  free(queue);
+  queue = NULL;
+}
+
+void print_tree_stack(TreeNode *node) {
+  if (!node) {
+    return;
+  }
+  size_t cap = 16;
+  size_t top = 1; // Track top of stack
+
+  TreeNode **stack = malloc(cap * sizeof(*stack));
+  if (!stack) {
+    perror("Failed to allocate stack");
+    return;
+  }
+  stack[0] = node;
+  while (top > 0) {
+    // Pop the top stack
+    const TreeNode *curr = stack[--top];
+    printf("(%s)", curr->value);
+    // Push right first to evaluate after left
+    if (curr->right) {
+      push_node(stack, &cap, &top, curr->right);
+    }
+    // Push left later to evaluate next
+    if (curr->left) {
+      push_node(stack, &cap, &top, curr->left);
+    }
+  }
+  free(stack);
+  stack = NULL;
+}
+
+void print_tree_indented(const TreeNode *node, int max_depth) {
+  if (!node) {
+    return;
+  }
+  print_tree_indented(node->left, max_depth + 1);
+  for (int i = 0; i < max_depth; i++) {
     printf("  ");
   }
   printf("%s\n", node->value ? node->value : "(null)");
-  print_tree_indented(node->left, depth + 1);
-  print_tree_indented(node->right, depth + 1);
+  print_tree_indented(node->right, max_depth + 1);
 }
