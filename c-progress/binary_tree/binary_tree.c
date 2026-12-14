@@ -36,6 +36,22 @@ void free_tree(TreeNode *root) {
   free(root);
 }
 
+TreeNode *find_node(TreeNode *root, char *value) {
+  if (!root || !value || !root->value) {
+    perror("cannot find node when tree node / value is null");
+    return NULL;
+  }
+  const int compare = strcmp(root->value, value);
+  if (compare < 0) {
+    return find_node(root->left, value);
+  } else if (compare > 0) {
+    return find_node(root->right, value);
+  } else {
+    return root;
+  }
+  return NULL;
+}
+
 TreeNode *insert_value(TreeNode *node, char *str) {
   if (!str) {
     return node;
