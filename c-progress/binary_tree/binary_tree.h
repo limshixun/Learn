@@ -9,6 +9,7 @@ typedef struct TreeNode {
 } TreeNode;
 
 TreeNode *create_node(char *str);
+void free_tree(TreeNode *root);
 TreeNode *insert_value(TreeNode *parent, char *str);
 void print_tree(TreeNode *node);
 void print_tree_stack(TreeNode *node);

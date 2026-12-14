@@ -24,6 +24,18 @@ TreeNode *create_node(char *str) {
   return node;
 }
 
+void free_tree(TreeNode *root) {
+  if (!root) {
+    return;
+  }
+  free_tree(root->left);
+  free_tree(root->right);
+
+  free(root->value);
+  root->value = NULL;
+  free(root);
+}
+
 TreeNode *insert_value(TreeNode *node, char *str) {
   if (!str) {
     return node;

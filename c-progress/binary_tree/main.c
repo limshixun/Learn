@@ -10,5 +10,6 @@ int main() {
   insert_value(root, "copy");
   insert_value(root, "malaise");
   print_tree_indented(root, 0);
+  free_tree(root);
   return 0;
 }
