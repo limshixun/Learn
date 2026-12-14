@@ -150,10 +150,12 @@ void print_tree_indented(const TreeNode *node, int max_depth) {
   if (!node) {
     return;
   }
-  print_tree_indented(node->left, max_depth + 1);
+  int indent = 4;
+
+  print_tree_indented(node->right, max_depth + indent);
   for (int i = 0; i < max_depth; i++) {
     printf("  ");
   }
   printf("%s\n", node->value ? node->value : "(null)");
-  print_tree_indented(node->right, max_depth + 1);
+  print_tree_indented(node->left, max_depth + indent);
 }
