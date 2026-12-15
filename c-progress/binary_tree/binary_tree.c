@@ -52,6 +52,26 @@ TreeNode *find_node(TreeNode *root, char *value) {
   return NULL;
 }
 
+TreeNode *max_node(TreeNode *root) {
+  if (!root || !root->value) {
+    return NULL;
+  }
+  if (root->right) {
+    return max_node(root->right);
+  }
+  return root;
+}
+
+TreeNode *min_node(TreeNode *root) {
+  if (!root || !root->value) {
+    return NULL;
+  }
+  if (!root->left) {
+    return min_node(root->left);
+  }
+  return root;
+}
+
 TreeNode *insert_value(TreeNode *node, char *str) {
   if (!str) {
     return node;

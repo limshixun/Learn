@@ -16,5 +16,7 @@ void print_tree_stack(TreeNode *node);
 void print_tree_queue(TreeNode *node);
 void print_tree_indented(const TreeNode *node, int depth);
 size_t max_depth(TreeNode *node);
+TreeNode *min_node(TreeNode *root);
+TreeNode *max_node(TreeNode *root);
 
 #endif
