@@ -41,7 +41,7 @@ TreeNode *find_node(TreeNode *root, char *value) {
     perror("cannot find node when tree node / value is null");
     return NULL;
   }
-  const int compare = strcmp(root->value, value);
+  const int compare = strcmp(value, root->value);
   if (compare < 0) {
     return find_node(root->left, value);
   } else if (compare > 0) {
@@ -64,7 +64,7 @@ TreeNode *insert_value(TreeNode *node, char *str) {
     }
     return new_node;
   }
-  if (strcmp(node->value, str) <= 0) {
+  if (strcmp(str, node->value) <= 0) {
     node->left = insert_value(node->left, str);
   } else {
     node->right = insert_value(node->right, str);
