@@ -92,6 +92,40 @@ TreeNode *insert_value(TreeNode *node, char *str) {
   return node;
 }
 
+TreeNode *delete_node(TreeNode *root, char *value) {
+  if (!root || !value || !root->value) {
+    return NULL;
+  }
+
+  const int compare = strcmp(value, root->value);
+  if (compare < 0) {
+    root->left = delete_node(root->left, value);
+  } else if (compare > 0) {
+    root->right = delete_node(root->right, value);
+  } else {
+    if (root->left && !root->right || (!root->left && root->right)) {
+      TreeNode *successor = root->left ? root->left : root->right;
+      free(root->value);
+      free(root);
+      root = NULL;
+      return successor;
+    } else if (!root->left && !root->right) {
+      free(root->value);
+      free(root);
+      root = NULL;
+      return NULL;
+    } else {
+      TreeNode *successor = min_node(root->right);
+      char *copy = strdup(successor->value);
+      free(root->value);
+      root->value = copy;
+      root->right = delete_node(root->right, successor->value);
+      return root;
+    }
+  }
+  return root;
+}
+
 void print_tree(TreeNode *node) {
   if (!node) {
     return;
