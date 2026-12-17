@@ -103,7 +103,7 @@ TreeNode *delete_node(TreeNode *root, char *value) {
   } else if (compare > 0) {
     root->right = delete_node(root->right, value);
   } else {
-    if (root->left && !root->right || (!root->left && root->right)) {
+    if ((root->left && !root->right) || (!root->left && root->right)) {
       TreeNode *successor = root->left ? root->left : root->right;
       free(root->value);
       free(root);
@@ -115,10 +115,20 @@ TreeNode *delete_node(TreeNode *root, char *value) {
       root = NULL;
       return NULL;
     } else {
+      // Find the smallest node to the target and make it the successor
       TreeNode *successor = min_node(root->right);
+      // Copy the successor value so that the node could be free
       char *copy = strdup(successor->value);
+      // Since strdup allocate memory, check if success
+      if (!copy) {
+        perror("Failed to allocate memory");
+        return NULL;
+      }
+      // Free root's string value before reassign pointer
       free(root->value);
+      // Assign the target's value to the successor's value
       root->value = copy;
+      // Delete successor node
       root->right = delete_node(root->right, successor->value);
       return root;
     }
