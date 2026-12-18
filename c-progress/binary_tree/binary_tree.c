@@ -52,6 +52,27 @@ TreeNode *find_node(TreeNode *root, char *value) {
   return NULL;
 }
 
+// Smaller auxiliary space than recursion (temporary spaces used during
+// execution)
+TreeNode *find_node_loop(TreeNode *root, const char *value) {
+  if (!root || !value || !root->value) {
+    return NULL;
+  }
+
+  TreeNode *curr = root;
+  while (curr != NULL) {
+    const int compare = strcmp(value, curr->value);
+    if (compare == 0) {
+      return curr;
+    } else if (compare < 0) {
+      curr = curr->left;
+    } else {
+      curr = curr->right;
+    }
+  }
+  return NULL;
+}
+
 TreeNode *max_node(TreeNode *root) {
   if (!root || !root->value) {
     return NULL;
