@@ -122,7 +122,7 @@ TreeNode *delete_node(TreeNode *root, char *value) {
       // Since strdup allocate memory, check if success
       if (!copy) {
         perror("Failed to allocate memory");
-        return NULL;
+        return root;
       }
       // Free root's string value before reassign pointer
       free(root->value);
@@ -227,11 +227,11 @@ void print_tree_stack(TreeNode *node) {
     printf("(%s)", curr->value);
     // Push right first to evaluate after left
     if (curr->right) {
-      push_node(stack, &cap, &top, curr->right);
+      stack = push_node(stack, &cap, &top, curr->right);
     }
     // Push left later to evaluate next
     if (curr->left) {
-      push_node(stack, &cap, &top, curr->left);
+      stack = push_node(stack, &cap, &top, curr->left);
     }
   }
   free(stack);
@@ -250,4 +250,37 @@ void print_tree_indented(const TreeNode *node, int max_depth) {
   }
   printf("%s\n", node->value ? node->value : "(null)");
   print_tree_indented(node->left, max_depth + indent);
+}
+
+TreeNode *breadth_first_search(TreeNode *root, char *value) {
+  if (!root || !root->value || !value) {
+    return NULL;
+  }
+  size_t cap = 8;
+  size_t tail = 0;
+  // need head pointer because we will not be removing item from array,
+  // instead just move head pointer.
+  size_t head = 0;
+  TreeNode **queue = malloc(sizeof(TreeNode *) * cap);
+  if (!queue) {
+    perror("Failed to allocate memory for queue");
+    return NULL;
+  }
+  queue[tail++] = root;
+  while (head < tail) {
+    TreeNode *node = queue[head++];
+    const int compare = strcmp(value, node->value);
+    if (compare == 0) {
+      free(queue);
+      return node;
+    }
+    if (node->left) {
+      queue = push_node(queue, &cap, &tail, node->left);
+    }
+    if (node->right) {
+      queue = push_node(queue, &cap, &tail, node->right);
+    }
+  }
+  free(queue);
+  return NULL;
 }

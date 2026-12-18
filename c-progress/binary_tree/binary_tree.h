@@ -18,5 +18,6 @@ void print_tree_indented(const TreeNode *node, int depth);
 size_t max_depth(TreeNode *node);
 TreeNode *min_node(TreeNode *root);
 TreeNode *max_node(TreeNode *root);
+TreeNode *breadth_first_search(TreeNode *root, char *value);
 
 #endif
